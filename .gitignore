@@ -1,0 +1,15 @@
+﻿# Client confidential materials
+client/
+
+# Generated research briefs
+research/
+
+# Generated analysis outputs
+output/
+
+# Playwright MCP artifacts (page captures, automation YAMLs)
+.playwright-mcp/
+
+# OS files
+.DS_Store
+Thumbs.db

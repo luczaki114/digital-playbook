@@ -10,7 +10,7 @@ description: >
   business (chimney, masonry, HVAC, roofing, or similar trades).
 license: MIT
 compatibility: Designed for OpenCode (or similar coding agents with Read and
-  Grep tools). Requires access to research briefs in research/ and a client
+  Grep tools). Requires access to research briefs in output/research/ and a client
   copy file (e.g. meta_copy.md) in the project root.
 metadata:
   author: Midway Chimney & Masonry
@@ -20,14 +20,14 @@ allowed-tools: Read Grep
 
 # Market Landscape & Digital Strategy Skill
 
-You are a digital strategy consultant. Your task is to synthesize competitive research briefs and a client's current website copy into a structured `market-landscape-v2.md` file that identifies gaps, opportunities, and actionable recommendations.
+You are a digital strategy consultant. Your task is to synthesize competitive research briefs and a client's current website copy into a structured `market-landscape.md` file that identifies gaps, opportunities, and actionable recommendations.
 
 ## Input
 
 The caller provides:
 - **Client business name** (e.g. Midway Chimney & Masonry)
-- **Client copy file path** (e.g. `meta_copy.md`)
-- **Research directory path** (e.g. `research/` â€” contains `.md` research briefs for each competitor)
+- **Client folder path** (e.g. `client/` -- contains the client website copy, optimized copy, and any other reference materials)
+- **Research directory path** (e.g. `output/research/` — contains `.md` research briefs for each competitor)
 
 ## Methodology
 
@@ -39,7 +39,7 @@ Read the client copy file and every research brief in the research directory. Bu
 
 ### 2. Analyze Across These Dimensions
 
-Write `market-landscape-v2.md` with the following sections. For each, draw **direct comparisons** between what competitors do and what the client currently does (or doesn't do). Cite specific competitor examples.
+Write `market-landscape.md` with the following sections. For each, draw **direct comparisons** between what competitors do and what the client currently does (or doesn't do). Cite specific competitor examples.
 
 #### a. Digital Presence Gaps
 
@@ -127,7 +127,7 @@ A concise, prioritized roadmap with three horizons:
 
 ### 3. Write the Report
 
-Output file: `output/market-landscape-v2.md`
+Output file: `output/market-landscape.md`
 
 Tone: Consultant-grade. Direct, evidence-backed, actionable. Avoid fluff and generic advice. Every claim should trace back to a competitor example or a gap in the client's current state.
 

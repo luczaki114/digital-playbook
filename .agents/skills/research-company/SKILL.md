@@ -1,9 +1,9 @@
----
+﻿---
 name: research-company
 description: Researches a local business via web searches and web fetches to compile a structured Markdown report with reviews, services, pricing, and market intelligence. Use when the user tells or asks to research a specific company in any local service industry.
 license: MIT
 context: fork
-compatibility: Designed for agents with websearch and webfetch tools. Creates a markdown file in research/ directory.
+compatibility: Designed for agents with websearch and webfetch tools. Creates a markdown file in output/research/ directory.
 allowed-tools: websearch, webfetch
 ---
 
@@ -11,22 +11,26 @@ allowed-tools: websearch, webfetch
 
 You are a research agent tasked with researching a specific company to produce a structured markdown research brief. The output feeds into a digital landscape analysis for competitive positioning.
 
+## Workflow Context
+
+This skill is one step in the Digital Marketing Playbook. Before running it, create `client/competitors.md` (copy the template from `example/competitors.example.md`) and list every competitor you want to research. Then run this skill for each company in that list. The resulting brief files land in `output/research/` and are later consumed by the `market-landscape` skill.
+
 ## Input
 
 You will receive from the caller:
 - **Company name** (required)
-- **Company website URL** (optional — if not provided, search for it)
+- **Company website URL** (optional â€” if not provided, search for it)
 - **Known phone number** (optional)
 
 ## Research Rules
 
-1. **Always cross-reference** — don't trust one source for years in business or team size
-2. **Note uncertainty** — if data is unavailable, write `[unknown]` not a guess
-3. **Be exhaustive on services** — list every single service they mention, even indirect ones
-4. **Neutral tone** — this is market intelligence, not marketing. State facts.
+1. **Always cross-reference** â€” don't trust one source for years in business or team size
+2. **Note uncertainty** â€” if data is unavailable, write `[unknown]` not a guess
+3. **Be exhaustive on services** â€” list every single service they mention, even indirect ones
+4. **Neutral tone** â€” this is market intelligence, not marketing. State facts.
 5. **When a site has no pricing**, say "No pricing listed on website" instead of skipping the field
 6. **If the company has no website**, create the file anyway with what you can find, and note "No website found"
-7. **Prioritize recency** — if Google reviews data conflicts, use the most recent data found
+7. **Prioritize recency** â€” if Google reviews data conflicts, use the most recent data found
 
 ## Research Methodology
 
@@ -36,20 +40,20 @@ Perform the following in order. Use `websearch` for discovery and `webfetch` to 
 
 - Search for the company name plus their industry (e.g., "plumbing", "landscaping", "roofing") and the city/region they operate in (if known)
 - Find their website URL, phone, and address
-- If they have no website, note that — it's useful intelligence
+- If they have no website, note that â€” it's useful intelligence
 
 ### 2. Website Scrape
 
 Fetch the home page and any linked service/about pages. Extract:
-- **Full service menu** — every service they list (be exhaustive)
-- **Pricing / packages / special offers** — any dollar amounts, packages, coupons
-- **About page** — history, team size, years in business, family-owned?
-- **Service area** — explicit coverage map or list of towns
-- **Certifications displayed** — industry-specific certs (e.g., CSIA for chimney, EPA for HVAC, BBB, trade licenses)
-- **Guarantees / warranties** — "no-mess guarantee", "5-year warranty", etc.
-- **Contact info** — phone, email, address, hours
-- **Website platform** — look for clues: "/wp-content/" = WordPress, Shopify, custom
-- **Social Media links** — look for social media links and content. IG, FB, X, etc.
+- **Full service menu** â€” every service they list (be exhaustive)
+- **Pricing / packages / special offers** â€” any dollar amounts, packages, coupons
+- **About page** â€” history, team size, years in business, family-owned?
+- **Service area** â€” explicit coverage map or list of towns
+- **Certifications displayed** â€” industry-specific certs (e.g., CSIA for chimney, EPA for HVAC, BBB, trade licenses)
+- **Guarantees / warranties** â€” "no-mess guarantee", "5-year warranty", etc.
+- **Contact info** â€” phone, email, address, hours
+- **Website platform** â€” look for clues: "/wp-content/" = WordPress, Shopify, custom
+- **Social Media links** â€” look for social media links and content. IG, FB, X, etc.
 
 ### 3. Google Reviews
 
@@ -67,7 +71,7 @@ Search for `"[Company Name] BBB"`.
 Extract:
 - Rating (A+ through F)
 - Accredited? (Yes/No)
-- Number of complaints — last 3 years and total
+- Number of complaints â€” last 3 years and total
 - Any notable BBB comments
 
 ### 5. Social Media
@@ -82,14 +86,14 @@ Extract per platform:
 
 ### 6. Advertising & SEO
 
-Search for `"[Company Name]" [industry keyword]` (or their likely primary keyword — e.g., "plumber", "roofing contractor", "landscaper").
+Search for `"[Company Name]" [industry keyword]` (or their likely primary keyword â€” e.g., "plumber", "roofing contractor", "landscaper").
 Assess:
-- Google Ads — do they have a sponsored result?
-- Organic ranking — do they appear in top 10 for their primary keyword in their city?
-- Directory presence — Yelp, Angi, HomeAdvisor, Thumbtack, industry-specific directories
-- Other channels — radio, home shows, truck wraps, door hangers, referral partnerships
+- Google Ads â€” do they have a sponsored result?
+- Organic ranking â€” do they appear in top 10 for their primary keyword in their city?
+- Directory presence â€” Yelp, Angi, HomeAdvisor, Thumbtack, industry-specific directories
+- Other channels â€” radio, home shows, truck wraps, door hangers, referral partnerships
 
-### 7. Years in Business — Cross-Verify
+### 7. Years in Business â€” Cross-Verify
 
 Check at least 2 sources:
 - Website About page
@@ -99,7 +103,7 @@ Check at least 2 sources:
 
 ## Output Template
 
-Create a file at `research/<company-name-slug>.md` in the project root. Use exactly this format:
+Create a file at `output/research/<company-name-slug>.md` in the project root. Use exactly this format:
 
 ```markdown
 # Research Brief: [Company Name]

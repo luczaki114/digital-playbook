@@ -1,14 +1,15 @@
-﻿# Client confidential materials
-client/
+﻿# Client confidential materials (gitkeep preserves folder)
+client/**/*
+!client/.gitkeep
 
-# Generated research briefs
-research/
+# Output files (gitkeep preserves folder)
+output/**/*
+!output/**/
+!output/**/.gitkeep
 
-# Generated analysis outputs
-output/
-
-# Playwright MCP artifacts (page captures, automation YAMLs)
-.playwright-mcp/
+# Playwright MCP artifacts
+.playwright-mcp/**
+!.playwright-mcp/.gitkeep
 
 # OS files
 .DS_Store
